@@ -1,0 +1,37 @@
+name: Release Platform Contracts
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Approved full commit SHA
+        required: true
+        type: string
+      version:
+        description: SemVer without the v prefix
+        required: true
+        type: string
+      publish:
+        description: Request approval to publish
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    permissions:
+      contents: write
+    uses: vnrlabs/beehive-workflows/.github/workflows/package-release.yml@ff20dc12471b0a3b54e1b4ef6d80b04f05d4ee2e
+    with:
+      package: vnrlabs/platform-contracts
+      destination: vnrlabs/beehive-platform-contracts
+      commit: ${{ inputs.commit }}
+      version: ${{ inputs.version }}
+      channel: packagist
+      publish: ${{ inputs.publish }}
+      runtime-matrix: '{"include":[{"php":"8.5"}]}'
+      php-version: '8.5'
+      approved-licenses: '["MIT"]'
+      required-files: '["lang/en/exceptions.php","lang/en/permissions.php","schemas/problem-details.v1.json","src"]'
