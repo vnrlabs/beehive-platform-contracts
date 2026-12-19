@@ -1,0 +1,22 @@
+name: Platform Contracts checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    uses: vnrlabs/beehive-workflows/.github/workflows/package-ci.yml@ff20dc12471b0a3b54e1b4ef6d80b04f05d4ee2e
+    with:
+      runtime-matrix: '{"include":[{"php":"8.5"}]}'
+
+  integrity:
+    uses: vnrlabs/beehive-workflows/.github/workflows/public-package-integrity.yml@ff20dc12471b0a3b54e1b4ef6d80b04f05d4ee2e
+    with:
+      php-version: '8.5'
+      approved-licenses: '["MIT"]'
+      required-files: '["lang/en/exceptions.php","lang/en/permissions.php","schemas/problem-details.v1.json","src"]'

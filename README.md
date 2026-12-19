@@ -34,7 +34,7 @@ function correlationForLog(RequestContext $context): array
 With PHP 8.5 and Composer available, run these commands in a separate Composer project's root. Replace the example path with the absolute path to this package directory.
 
 ```sh
-composer config repositories.platform-contracts path /path/to/hello-beehive/packages/platform-contracts
+composer config repositories.platform-contracts path /absolute/path/to/platform-contracts
 composer require 'vnrlabs/platform-contracts:@dev'
 php -r 'require "vendor/autoload.php"; echo Composer\InstalledVersions::getPrettyVersion("vnrlabs/platform-contracts"), PHP_EOL;'
 ```
@@ -44,21 +44,14 @@ php -r 'require "vendor/autoload.php"; echo Composer\InstalledVersions::getPrett
 From this package directory, run:
 
 ```sh
-composer validate --strict --no-check-lock
+composer validate --strict
 composer install
 composer test
 ```
 
 The suite checks the manifest and installs the package in a temporary plain PHP consumer. The consumer uses its own autoloader to run the [walkthrough](examples/consumer-walkthrough.php), which exercises request correlation, localized problem responses, permission contributions, and recorder substitution. The package test suite also validates both walkthrough responses against the shared schema.
 
-To run only the walkthrough and installation check with PHP 8.5 and Composer, run `sh tests/install-consumer.sh` from this package directory. The consumer check uses a temporary directory and only the local package path. To use the reference repository's Docker runtime, run this from the repository root:
-
-```sh
-docker build -t hello-beehive-checks .
-docker run --rm --user "$(id -u):$(id -g)" -e COMPOSER_HOME=/tmp/composer \
-    -v "$PWD:/var/www/html" -w /var/www/html/packages/platform-contracts \
-    hello-beehive-checks sh -ec 'composer validate --strict --no-check-lock && composer install --no-interaction && composer test'
-```
+To run only the walkthrough and installation check with PHP 8.5 and Composer, run `sh tests/install-consumer.sh` from this package directory. The consumer check uses a temporary directory and only the local package path. The shared GitHub Actions caller runs the same plain PHP tests and verifies required files in the Composer release archive. See [migration provenance](MIGRATION_PROVENANCE.md) for the source baseline.
 
 ## API problems
 
