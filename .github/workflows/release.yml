@@ -23,7 +23,7 @@ jobs:
   release:
     permissions:
       contents: write
-    uses: vnrlabs/beehive-workflows/.github/workflows/package-release.yml@ff20dc12471b0a3b54e1b4ef6d80b04f05d4ee2e
+    uses: vnrlabs/beehive-workflows/.github/workflows/package-release.yml@d35cfee967a8ee00ddfead87c2768e0f554ac2a1
     with:
       package: vnrlabs/platform-contracts
       destination: vnrlabs/beehive-platform-contracts
@@ -31,6 +31,7 @@ jobs:
       version: ${{ inputs.version }}
       channel: packagist
       publish: ${{ inputs.publish }}
+      solo-maintainer: true
       runtime-matrix: '{"include":[{"php":"8.5"}]}'
       php-version: '8.5'
       approved-licenses: '["MIT"]'
