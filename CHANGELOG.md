@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
 
 - Added the standalone Composer package skeleton for PHP 8.5, with manifest validation and a plain PHP consumer installation check.
 - Added immutable request and correlation IDs and a framework-neutral read-only request context.
