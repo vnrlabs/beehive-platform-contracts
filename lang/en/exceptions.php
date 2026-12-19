@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'invalid_permission_contributors' => 'The permission contributor provider must return an iterable.',
+    'invalid_permission_contributor' => 'Each permission contributor must implement PermissionContributor.',
+    'duplicate_permission_definition' => 'Each permission key must be declared only once.',
+    'invalid_permission_definition' => 'Provide a valid permission key and translation keys.',
+    'invalid_permission_owner' => 'The permission key must belong to its declared package.',
+    'invalid_audit_read_permission' => 'An audit-read permission must use the declared package’s audit.read key.',
+    'invalid_package_name' => 'Provide a valid Composer package name.',
+    'invalid_package_manifest' => 'The package manifest could not be read or does not define a package name.',
+    'invalid_audit_package' => 'The audit publisher must have a valid Composer package name.',
+    'invalid_audit_manifest' => 'The audit publisher manifest could not be read or does not define a package name.',
+    'invalid_audit_action' => 'The audit event must use the resource.action format.',
+    'audit_recorder_missing' => 'Configure an audit recorder before recording an audit entry.',
+    'audit_effective_actor_requires_actor' => 'An effective audit actor requires an actual actor.',
+    'invalid_failure_information' => 'The public failure information is invalid.',
+    'invalid_principal_claim' => 'The principal claim is invalid.',
+    'invalid_principal_identity' => 'The verified principal identity is invalid.',
+    'invalid_principal_enrichment' => 'The enriched principal claim is invalid or conflicts with an existing claim.',
+    'invalid_problem_code' => 'Invalid problem code.',
+    'invalid_problem_status' => 'Problem status must be an HTTP error status.',
+    'missing_problem_fields' => 'Provide readable text, translation keys and an instance.',
+    'invalid_problem_field_errors' => 'Provide field errors exactly when the code is validation.failed.',
+    'invalid_field_error_list' => 'Each field path requires a nonempty list of errors.',
+    'invalid_field_error_type' => 'Each failure must be a FieldError.',
+    'invalid_audit_snapshot_json' => 'Audit snapshots must be JSON-compatible.',
+    'invalid_audit_snapshot_value' => 'Audit snapshots must contain only finite-depth arrays and JSON scalars.',
+    'invalid_translation_parameters' => 'Translation parameters must contain named JSON scalars.',
+    'invalid_field_change_type' => 'A change collection accepts only FieldChange values.',
+    'duplicate_field_change' => 'A change collection accepts only one change per field.',
+    'invalid_field_change' => 'A field change requires a field name and at least one present side.',
+    'unchanged_field' => 'An unmasked field change requires distinct values.',
+    'missing_field_error_fields' => 'A field error requires a code, readable message and translation key.',
+];

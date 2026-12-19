@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:beehive:schema:problem-details:1",
+  "title": "Beehive Problem Details v1",
+  "type": "object",
+  "required": ["type", "title", "title_key", "status", "code", "instance"],
+  "properties": {
+    "type": {"type": "string", "pattern": "^urn:beehive:problem:[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)*$"},
+    "title": {"$ref": "#/$defs/nonemptyString"},
+    "title_key": {"$ref": "#/$defs/nonemptyString"},
+    "title_params": {"$ref": "#/$defs/parameters"},
+    "status": {"type": "integer", "minimum": 400, "maximum": 599},
+    "code": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)*$"},
+    "detail": {"type": "string"},
+    "detail_key": {"$ref": "#/$defs/nonemptyString"},
+    "detail_params": {"$ref": "#/$defs/parameters"},
+    "instance": {"$ref": "#/$defs/nonemptyString"},
+    "request_id": {"type": "string"},
+    "correlation_id": {"type": "string"},
+    "errors": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"minLength": 1},
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {"$ref": "#/$defs/fieldError"}
+      }
+    }
+  },
+  "dependentRequired": {
+    "detail": ["detail_key"],
+    "detail_key": ["detail"],
+    "detail_params": ["detail"]
+  },
+  "if": {"properties": {"code": {"const": "validation.failed"}}},
+  "then": {"required": ["errors"]},
+  "else": {"not": {"required": ["errors"]}},
+  "$defs": {
+    "nonemptyString": {"type": "string", "minLength": 1},
+    "parameters": {
+      "type": "object",
+      "propertyNames": {"minLength": 1},
+      "additionalProperties": {"type": ["boolean", "number", "string", "null"]}
+    },
+    "fieldError": {
+      "type": "object",
+      "required": ["code", "message", "message_key"],
+      "properties": {
+        "code": {"$ref": "#/$defs/nonemptyString"},
+        "message": {"$ref": "#/$defs/nonemptyString"},
+        "message_key": {"$ref": "#/$defs/nonemptyString"},
+        "message_params": {"$ref": "#/$defs/parameters"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

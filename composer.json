@@ -1,0 +1,24 @@
+{
+    "name": "vnrlabs/platform-contracts",
+    "description": "Framework-neutral contracts for the Beehive platform.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "~8.5.0"
+    },
+    "require-dev": {
+        "opis/json-schema": "^2.6",
+        "phpunit/phpunit": "^12.5.12"
+    },
+    "autoload": {
+        "psr-4": {
+            "VnrLabs\\Beehive\\PlatformContracts\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": [
+            "phpunit tests",
+            "sh tests/install-consumer.sh"
+        ]
+    }
+}
